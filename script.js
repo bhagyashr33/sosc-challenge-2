@@ -1,118 +1,91 @@
-/* --------------------------------------------------------------
-   1️⃣  DATA: the 8 GitHub terms
-   -------------------------------------------------------------- */
 const terms = [
-  {
-    name: "Repository",
-    definition:
-      "A folder on GitHub that stores all the files, history and discussions for a project.",
-    example: "git init                // creates a new repository on your computer"
-  },
-  {
-    name: "Fork",
-    definition:
-      "A personal copy of someone else’s repository that you can edit without affecting the original.",
-    // <-- asterisks removed
-    example: "Click the Fork button on a project page to get your own copy."
-  },
-  {
-    name: "Clone",
-    definition:
-      "Download a remote repository to your local machine so you can work on it.",
-    example: "git clone https://github.com/user/project.git"
-  },
-  {
-    name: "Commit",
-    definition:
-      "A snapshot of your changes with a short message describing what you did.",
-    example: "git commit -m \"Fix typo in README\""
-  },
-  {
-    name: "Branch",
-    definition:
-      "A parallel line of development. You can work on a new feature without touching the main code.",
-    example: "git checkout -b feature/login"
-  },
-  {
-    name: "Pull Request",
-    definition:
-      "A request to merge your branch into another (usually the main) branch on GitHub.",
-    example: "Open a PR on GitHub after pushing your feature branch."
-  },
-  {
-    name: "Merge",
-    definition:
-      "Combine the changes from one branch into another.",
-    example:
-      "git merge feature/login   // brings the login feature into the current branch"
-  },
-  {
-    name: "Issue",
-    definition:
-      "A place to report bugs, ask questions or suggest improvements.",
-    // <-- asterisks removed
-    example:
-      "Click New issue on a repo to tell the maintainer about a bug."
-  }
+    {
+        name: "Repository",
+        definition: "A storage space where your project files and revision history live. It can be local on your computer or hosted on GitHub.",
+        example: "git init\n\ngit clone https://github.com/username/my-repo.git"
+    },
+    {
+        name: "Fork",
+        definition: "A personal copy of someone else's repository on your GitHub account. Use it to experiment without affecting the original project.",
+        example: "On GitHub click the Fork button, then clone your fork."
+    },
+    {
+        name: "Clone",
+        definition: "Download a remote repository to your computer so you can work on it locally.",
+        example: "git clone https://github.com/username/project.git"
+    },
+    {
+        name: "Commit",
+        definition: "A snapshot of your changes. Each commit has a message describing what was changed.",
+        example: "git add index.html\ngit commit -m \"Add homepage layout\""
+    },
+    {
+        name: "Branch",
+        definition: "A parallel line of development. Branches let you work on new features without disturbing the main code.",
+        example: "git checkout -b feature/login-form"
+    },
+    {
+        name: "Pull Request",
+        definition: "A request to merge your branch into the original repository. Others can review and discuss it before it is merged.",
+        example: "After pushing your branch, click New Pull Request on GitHub."
+    },
+    {
+        name: "Merge",
+        definition: "Combine the changes from one branch into another.",
+        example: "git checkout main\ngit merge feature/login-form"
+    },
+    {
+        name: "Issue",
+        definition: "A way to track bugs, enhancements, or questions about a project. Issues can be labelled, assigned, and discussed.",
+        example: "On GitHub click Issues, then New issue."
+    }
 ];
 
-/* --------------------------------------------------------------
-   2️⃣  Helper: create a single term‑card element
-   -------------------------------------------------------------- */
-function createCard(term) {
-  const card = document.createElement("div");
-  card.className = "term-card";
-
-  const title = document.createElement("h2");
-  title.textContent = term.name;
-  card.appendChild(title);
-
-  const def = document.createElement("p");
-  def.textContent = term.definition;
-  card.appendChild(def);
-
-  const ex = document.createElement("pre");
-  ex.className = "example";
-  ex.textContent = term.example; // <pre> preserves spacing like code
-  card.appendChild(ex);
-
-  return card;
-}
-
-/* --------------------------------------------------------------
-   3️⃣  Render the list (initially all terms)
-   -------------------------------------------------------------- */
 const container = document.getElementById("termsContainer");
-
-// reusable render function
-function render(list) {
-  container.innerHTML = ""; // clear previous cards
-
-  if (list.length === 0) {
-    const msg = document.createElement("p");
-    msg.textContent = "🔎 No matching term found.";
-    msg.style.textAlign = "center";
-    msg.style.fontSize = "1.2rem";
-    container.appendChild(msg);
-    return;
-  }
-
-  list.forEach(term => container.appendChild(createCard(term)));
-}
-
-// first render – show everything
-render(terms);
-
-/* --------------------------------------------------------------
-   4️⃣  Search bar – live filter
-   -------------------------------------------------------------- */
 const searchInput = document.getElementById("searchInput");
 
+function createCard(term) {
+    const card = document.createElement("div");
+    card.className = "term-card";
+
+    const title = document.createElement("h2");
+    title.textContent = term.name;
+
+    const definition = document.createElement("p");
+    definition.textContent = term.definition;
+
+    const example = document.createElement("pre");
+    example.className = "example";
+    example.textContent = term.example;
+
+    card.appendChild(title);
+    card.appendChild(definition);
+    card.appendChild(example);
+
+    return card;
+}
+
+function render(list) {
+    container.innerHTML = "";
+
+    if (list.length === 0) {
+        container.textContent = "No matching term found.";
+        return;
+    }
+
+    list.forEach(term => {
+        container.appendChild(createCard(term));
+    });
+}
+
+render(terms);
+
 searchInput.addEventListener("input", () => {
-  const query = searchInput.value.trim().toLowerCase();
+    const query = searchInput.value.trim().toLowerCase();
 
-  // keep terms whose name includes the typed text
-  const filtered = terms.filter(t => t.name.toLowerCase().includes(query));
+    const filtered = terms.filter(term =>
+        term.name.toLowerCase().includes(query)
+    );
 
-  render(filtered);
+    render(filtered);
 });

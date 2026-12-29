@@ -1,146 +1,118 @@
-/* --------------------------------------------------------------
-   BASIC RESET & GLOBAL SETTINGS
-   -------------------------------------------------------------- */
+:root {
+    --bg-main: #F3ECE2;
+    --bg-card: #E7D8C3;
+    --text-primary: #531B24;
+    --text-muted: #6A2931;
+    --accent: #531B24;
+    --border: #C6B7A2;
+    --spacing: 1rem;
+    --radius: 8px;
+}
+
 * {
+    box-sizing: border-box;
     margin: 0;
     padding: 0;
-    box-sizing: border-box;
 }
 
-/* Page background = Cream */
-html {
-    font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
-    background-color: #F3ECE2;          /* cream background */
-    color: #531B24;                     /* default text = deep burgundy for good contrast */
-    line-height: 1.6;
+body {
+    min-height: 100vh;
+    font-family: Arial, sans-serif;
+    background: var(--bg-main);
+    color: var(--text-primary);
 }
 
-/* --------------------------------------------------------------
-   LAYOUT – HEADER
-   -------------------------------------------------------------- */
 header {
+    background: var(--accent);
+    color: white;
     text-align: center;
     padding: 2rem 1rem;
-    /* Gradient using Deep & Secondary burgundy */
-    background: linear-gradient(135deg, #531B24, #6A2931);
-    color: #fff;                       /* white text on dark background */
 }
 
-/* Title – large and bold */
 header h1 {
-    font-size: 2.2rem;
-    margin-bottom: 0.4rem;
+    font-size: 2rem;
+    margin-bottom: 0.5rem;
 }
 
-/* Description – slightly smaller */
 header p {
-    font-size: 1rem;
-    opacity: 0.9;
+    margin-bottom: 1rem;
 }
 
-/* --------------------------------------------------------------
-   SEARCH BAR
-   -------------------------------------------------------------- */
-.search-section {
-    display: flex;
-    justify-content: center;
-    margin: 1.5rem auto;
-    padding: 0 1rem;
-}
-
-/* Input field */
 #searchInput {
     width: 100%;
-    max-width: 500px;
-    padding: 0.75rem 1rem;
+    max-width: 400px;
+    padding: 12px;
+    border: 2px solid var(--border);
+    border-radius: var(--radius);
     font-size: 1rem;
-    border: 2px solid #531B24;        /* deep burgundy */
-    border-radius: 8px;
-    outline: none;
-    transition: border-color 0.2s, box-shadow 0.2s;
 }
 
-/* Focus state – use secondary burgundy */
-#searchInput:focus {
-    border-color: #6A2931;
-    box-shadow: 0 0 0 4px rgba(106, 41, 49, 0.2);  /* semi‑transparent secondary burgundy */
-}
-
-/* --------------------------------------------------------------
-   TERM CARD CONTAINER
-   -------------------------------------------------------------- */
 #termsContainer {
-    display: grid;
-    gap: 1.5rem;
-    padding: 0 1rem 2rem;
+    width: 100%;
     max-width: 1200px;
-    margin: 0 auto;
-}
-
-/* --------------------------------------------------------------
-   SINGLE TERM CARD
-   -------------------------------------------------------------- */
-.term-card {
-    background: #E7D8C3;               /* soft beige – gentle contrast against cream page */
-    border-radius: 12px;
+    margin: auto;
     padding: 1.5rem;
-    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
-    transition: transform 0.2s, box-shadow 0.2s;
+
+    display: grid;
+    grid-template-columns: repeat(
+        auto-fit,
+        minmax(min(100%, 260px), 320px)
+    );
+    justify-content: center;
+    align-content: start;
+    align-items: start;
+    gap: 1rem;
 }
 
-/* Hover effect – lift & a hint of deep burgundy in shadow */
-.term-card:hover {
-    transform: translateY(-4px);
-    box-shadow: 0 6px 15px rgba(83, 27, 36, 0.12);
+.term-card {
+    width: 100%;
+    min-width: 0;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1rem;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.07);
+
+    display: flex;
+    flex-direction: column;
+    gap: 0.7rem;
+
+    overflow-wrap: anywhere;
 }
 
-/* Term title */
 .term-card h2 {
+    color: var(--accent);
     font-size: 1.4rem;
-    color: #531B24;                    /* deep burgundy for emphasis */
-    margin-bottom: 0.6rem;
 }
 
-/* Definition paragraph */
 .term-card p {
-    margin-bottom: 0.8rem;
+    line-height: 1.5;
 }
 
-/* Example block – warm taupe background with a left stripe */
-.term-card .example {
-   
-    background: #C6B7A2;
-    padding: 0.6rem 0.9rem;
-    border-left: 4px solid #531B24;
-    font-family: 'Courier New', Courier, monospace;
-    font-size: 0.95rem;
-    white-space: pre-wrap;   /* <-- added */
-    word-break: break-word;  /* <-- added */
-    overflow-x: auto;        /* <-- already present, keep it */
+.term-card pre.example {
+    width: 100%;
+    min-width: 0;
+    background: #F3ECE2;
+    padding: 0.8rem;
+    border-left: 3px solid var(--accent);
+    border-radius: 4px;
 
+    font-family: Consolas, monospace;
+    font-size: 0.9rem;
+    line-height: 1.5;
+
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    word-break: break-word;
+    overflow-x: hidden;
 }
 
-/* --------------------------------------------------------------
-   RESPONSIVE ADJUSTMENTS
-   -------------------------------------------------------------- */
-
-/* Tablet & small‑desktop (≥600px) – two columns */
-@media (min-width: 600px) {
-    #termsContainer {
-        grid-template-columns: repeat(2, 1fr);
-    }
-}
-
-/* Larger desktop (≥960px) – three columns */
-@media (min-width: 960px) {
-    #termsContainer {
-        grid-template-columns: repeat(3, 1fr);
-    }
-}
-
-/* Very small phones – shrink header title */
-@media (max-width: 350px) {
+@media (max-width: 500px) {
     header h1 {
-        font-size: 1.8rem;
+        font-size: 1.6rem;
+    }
+
+    #termsContainer {
+        padding: 1rem;
     }
 }
